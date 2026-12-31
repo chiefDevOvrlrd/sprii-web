@@ -10,3 +10,4 @@ Checked against sprii-api docs/API.md. Signup, sign-out, me, slug check, create 
 - Checkout: create order with bank transfer, store's account details, proof upload
 - Orders: list, detail, mark paid or shipped, customer tracking
 - Channels: WhatsApp linking (QR or pairing code), Telegram token, status, relink, disconnect
+- Hero: upload a photo or short video (with size limit and poster image), and return its URL with the public store data

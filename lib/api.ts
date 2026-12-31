@@ -13,8 +13,8 @@ export type Catalog = { paused: boolean; store: { name: string; slug: string }; 
 const demo = (slug: string): Catalog => ({
   paused: slug === 'paused', store: { name: 'Sample Store', slug },
   categories: [{ slug: 'dresses', name: 'Dresses' }, { slug: 'perfume', name: 'Perfume' }],
-  products: ([['wrap-dress', 'Wrap dress', 'dresses', 28000, 24500, ['S', 'M', 'L']], ['slip-dress', 'Slip dress', 'dresses', 19000, null, ['M', 'L']], ['oud-oil', 'Oud oil', 'perfume', 12000, null, []]] as const)
-    .map(([ps, name, category, priceNgn, discountPriceNgn, sizes]) => ({ slug: ps, name, category, priceNgn, discountPriceNgn, photos: [], sizes: [...sizes], description: 'Demo product.', soldOut: false })),
+  products: ([['wrap-dress','Wrap dress',24500,null],['linen-set','Linen co-ord set',38000,null],['leather-slides','Leather slides',20000,16000],['satin-shirt','Satin shirt',21000,null],['pleated-skirt','Pleated skirt',19500,null],['canvas-tote','Canvas tote',15000,12000],['ribbed-tank','Ribbed tank',8500,null],['wide-leg','Wide-leg trousers',27000,null]] as const)
+    .map(([ps, name, priceNgn, discountPriceNgn]) => ({ slug: ps, name, category: 'dresses', priceNgn, discountPriceNgn, photos: [], sizes: ['S', 'M', 'L'], description: 'Demo product.', soldOut: false })),
 });
 
 async function call(path: string, body?: object): Promise<any> {
@@ -34,7 +34,12 @@ async function call(path: string, body?: object): Promise<any> {
 }
 const fake = async <T>(v: T) => { await new Promise((r) => setTimeout(r, 900)); return v; };
 
+export type Theme = 'bold' | 'clean' | 'soft';
 export const api = {
+  // MOCK: the API has no theme or contact details yet. Demo stores /s/bold, /s/clean and /s/soft show each look.
+  look(slug: string): { theme: Theme; demo: boolean; hero: string } {
+    return { theme: mock && (slug === 'bold' || slug === 'soft') ? slug : 'clean', demo: mock, hero: (mock && process.env.NEXT_PUBLIC_DEMO_HERO) || '' };
+  },
   /** Public storefront data. Returns null when there is no such store. */
   async catalog(slug: string): Promise<Catalog | null> {
     if (mock) return demo(slug);
