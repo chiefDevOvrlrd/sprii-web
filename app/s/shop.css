@@ -1,0 +1,25 @@
+.shop{--accent:#0E1A2B;--on-accent:#fff;min-height:100dvh;display:flex;flex-direction:column}
+.shop header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #E6E9EF}
+.shop header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.shop .bag{margin-left:auto;font-weight:600}
+.shop main{width:100%;max-width:1120px;min-height:0;display:block;flex:1;padding:16px}
+.shop footer{padding:24px 16px;color:var(--muted);background:var(--soft)}
+.search{display:flex;margin-left:auto} .search+.bag{margin-left:0}
+.search input{width:0;height:44px;padding:0;opacity:0;transition:width .25s,opacity .2s;border-bottom:1.5px solid var(--accent)}
+.search.open input{width:min(34vw,240px);opacity:1}
+.search button{border:0;background:none;min-height:44px}
+.shop .hero{background:var(--soft);border-radius:16px;padding:28px 20px} .shop .hero p{margin:0}
+.shop .hero h1{margin:0}
+.shop .chips{margin:16px 0} .shop .chips [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.shop main.grid,.shop .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.card{display:grid;gap:4px;color:inherit;text-decoration:none}
+.shop img,.nophoto{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.nophoto{display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+.skeleton-card{animation:pulse .8s alternate infinite}
+.shop s{color:var(--muted);font-size:14px}
+.product{display:grid;gap:20px}
+.shop .cta{background:var(--accent);color:var(--on-accent);margin-top:12px}
+.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #E6E9EF} .line div{flex:1;display:grid}
+.line button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+@media(min-width:720px){.shop main.grid,.shop .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.search input,.skeleton-card{transition:none;animation:none}}

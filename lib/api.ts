@@ -7,6 +7,16 @@ const BASE = process.env.NEXT_PUBLIC_API_URL;
 const mock = process.env.NEXT_PUBLIC_MOCK_API === '1';
 let token = '';
 
+export type Product = { slug: string; name: string; category: string; priceNgn: number; discountPriceNgn: number | null; photos: string[]; sizes: string[]; description: string; soldOut: boolean };
+export type Catalog = { paused: boolean; store: { name: string; slug: string }; categories: { slug: string; name: string }[]; products: Product[] };
+
+const demo = (slug: string): Catalog => ({
+  paused: slug === 'paused', store: { name: 'Sample Store', slug },
+  categories: [{ slug: 'dresses', name: 'Dresses' }, { slug: 'perfume', name: 'Perfume' }],
+  products: ([['wrap-dress', 'Wrap dress', 'dresses', 28000, 24500, ['S', 'M', 'L']], ['slip-dress', 'Slip dress', 'dresses', 19000, null, ['M', 'L']], ['oud-oil', 'Oud oil', 'perfume', 12000, null, []]] as const)
+    .map(([ps, name, category, priceNgn, discountPriceNgn, sizes]) => ({ slug: ps, name, category, priceNgn, discountPriceNgn, photos: [], sizes: [...sizes], description: 'Demo product.', soldOut: false })),
+});
+
 async function call(path: string, body?: object): Promise<any> {
   if (!BASE) throw new Error('The server address is not set.');
   const headers: Record<string, string> = {};
@@ -25,6 +35,15 @@ async function call(path: string, body?: object): Promise<any> {
 const fake = async <T>(v: T) => { await new Promise((r) => setTimeout(r, 900)); return v; };
 
 export const api = {
+  /** Public storefront data. Returns null when there is no such store. */
+  async catalog(slug: string): Promise<Catalog | null> {
+    if (mock) return demo(slug);
+    if (!BASE) throw new Error('The server address is not set.');
+    const res = await fetch(`${BASE}/api/public/${encodeURIComponent(slug)}/catalog`, { next: { revalidate: 30 } } as RequestInit);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error('Could not load the store.');
+    return res.json();
+  },
   async sendCode(phone: string) { await (mock ? fake(1) : call('/api/signup/start', { phone })); },
   async verifyCode(phone: string, code: string) {
     if (mock) { if (await fake(code === '000000')) throw new Error('That code is wrong or has expired.'); return; }
